@@ -1,11 +1,12 @@
-import os
-from bisect import*
-f=os.listdir(I:=os.environ['MAKEFUN_INPUT_DIR'])[0]
-a=list(map(int,open(I+'/'+f).read().split()))
-s='';i=1
-for _ in range(a[0]):
- d=[]
- for x in a[i+1:][:a[i]]:
-  j=bisect_left(d,x);d[j:j+1]=x,
- i+=a[i]+1;s+=f'{len(d)}\n'
-open(os.environ['MAKEFUN_OUTPUT_DIR']+'/'+f[:-2]+'out','w').write(s)
+import os, bisect
+os.makedirs(os.environ.get('MAKEFUN_OUTPUT_DIR', '/output'), exist_ok=1)
+for name in os.listdir(os.environ.get('MAKEFUN_INPUT_DIR', '/input')):
+  if name.endswith('.in'):
+    text = map(int, open(os.environ.get('MAKEFUN_INPUT_DIR', '/input') + '/' + name).read().split())
+    with open(os.environ.get('MAKEFUN_OUTPUT_DIR', '/output') + '/' + name[:-2] + 'out', 'w') as handle:
+      for value in range(next(text)):
+        rows = []
+        for value in range(next(text)):
+          value = next(text)
+          rows[bisect.bisect_left(rows, value):bisect.bisect_left(rows, value) + 1] = [value]
+        print(len(rows), file=handle)
